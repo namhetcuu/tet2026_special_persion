@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tết 2026 - Năm Con Ngựa ❤️</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --red:#c30010;
+      --gold:#ffd700;
+      --pink:#ff4d6d;
+      --bg:#1a0005;
+    }
+
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{
+      font-family:'Playfair Display', serif;
+      background: radial-gradient(circle at top,#2b0008,#000);
+      color:white;
+      overflow-x:hidden;
+    }
+
+    /* HERO */
+    .hero{
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:20px;
+      position:relative;
+    }
+
+    .title{
+      font-size:2.5rem;
+      color:var(--gold);
+      margin-bottom:10px;
+      text-shadow:0 0 15px gold;
+    }
+
+    .subtitle{
+      font-size:1.4rem;
+      font-family:'Dancing Script', cursive;
+      color:#ffccd5;
+      margin-bottom:30px;
+    }
+
+    /* Girlfriend Image */
+    .love-img{
+      width:220px;
+      height:220px;
+      border-radius:50%;
+      border:5px solid var(--gold);
+      object-fit:cover;
+      box-shadow:0 0 25px rgba(255,215,0,0.6);
+      margin:20px 0;
+      animation:float 4s ease-in-out infinite;
+    }
+
+    @keyframes float{
+      0%,100%{transform:translateY(0)}
+      50%{transform:translateY(-12px)}
+    }
+
+    /* Countdown */
+    .countdown{
+      font-size:1.6rem;
+      margin-top:15px;
+      color:var(--gold);
+      letter-spacing:2px;
+    }
+
+    /* Section */
+    section{
+      padding:60px 20px;
+      text-align:center;
+    }
+
+    .section-title{
+      font-size:2rem;
+      color:var(--gold);
+      margin-bottom:20px;
+    }
+
+    /* Typing text */
+    .typing{
+      font-size:1.3rem;
+      color:#ffdede;
+      min-height:40px;
+    }
+
+    /* Gallery */
+    .gallery{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+      gap:15px;
+      margin-top:20px;
+    }
+
+    .gallery img{
+      width:100%;
+      border-radius:15px;
+      border:3px solid var(--gold);
+      transition:transform .3s;
+    }
+
+    .gallery img:hover{
+      transform:scale(1.05);
+    }
+
+    /* Buttons */
+    .btn{
+      margin-top:25px;
+      padding:12px 25px;
+      border:none;
+      border-radius:25px;
+      background:linear-gradient(45deg,var(--red),var(--pink));
+      color:white;
+      font-size:1rem;
+      cursor:pointer;
+      box-shadow:0 0 15px rgba(255,0,50,.5);
+    }
+
+    /* Modal */
+    .modal{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,.8);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      z-index:1000;
+    }
+
+    .modal-content{
+      background:#fff0f3;
+      color:#900;
+      padding:30px;
+      border-radius:20px;
+      text-align:center;
+      max-width:400px;
+      animation:fadeIn .6s ease;
+    }
+
+    @keyframes fadeIn{
+      from{opacity:0;transform:scale(.8)}
+      to{opacity:1;transform:scale(1)}
+    }
+
+    /* Lantern animation */
+    .lantern{
+      position:fixed;
+      bottom:-100px;
+      width:40px;
+      animation:lantern 12s linear infinite;
+      opacity:.8;
+    }
+
+    @keyframes lantern{
+      0%{transform:translateY(0) translateX(0)}
+      100%{transform:translateY(-110vh) translateX(50px)}
+    }
+
+    /* Music button */
+    .music-btn{
+      position:fixed;
+      right:20px;
+      bottom:20px;
+      z-index:100;
+    }
+
+    /* Cute horse */
+    .horse{
+      width:120px;
+      margin:20px auto;
+      animation:float 3s infinite ease-in-out;
+    }
+
+    @media(max-width:600px){
+      .title{font-size:1.8rem}
+      .love-img{width:180px;height:180px}
+    }
+    #fireworks{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    z-index:-1;
+    background:transparent;
+    }
+
+  </style>
+</head>
+
+<body>
+    <canvas id="fireworks"></canvas>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1 class="title">Chúc Em Năm Mới Hạnh Phúc – Năm Con Ngựa 2026 🐎</h1>
+    <p class="subtitle">Một năm mới, anh chỉ mong được ở bên em mãi mãi ❤️</p>
+
+    <!-- ẢNH NGƯỜI YÊU -->
+    <img src="/images/z7537222354060_b187cb6d738a41caddae86a9fa5c231c.jpg" alt="My Love" class="love-img"/>
+
+    <!-- Cute Horse -->
+    <img src="https://cdn-icons-png.flaticon.com/512/616/616408.png" class="horse" alt="horse"/>
+
+    <!-- Countdown -->
+    <div class="countdown" id="countdown"></div>
+
+    <button class="btn" onclick="openModal()">🧧 Mở Lì Xì</button>
+  </section>
+
+  <!-- MESSAGE -->
+  <section>
+    <h2 class="section-title">Lời Chúc Dành Riêng Cho Em</h2>
+    <p class="typing" id="typing"></p>
+  </section>
+
+  <!-- GALLERY -->
+  <section>
+    <h2 class="section-title">Kỷ Niệm Của Chúng Ta 📸</h2>
+    <div class="gallery">
+      <img src="/images/1.jpg"/>
+      <img src="/images/2.jpg"/>
+      <img src="/images/3.jpg"/>
+      <img src="/images/4.jpg"/>
+    </div>
+  </section>
+
+  <!-- MUSIC -->
+  <button class="btn music-btn" onclick="toggleMusic()">🎵 Nhạc Tết</button>
+  <audio id="music" loop>
+    <source src="/music/Tết Đong Đầy.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- MODAL -->
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <h2>💌 Lì Xì Tình Yêu</h2>
+      <p>Chúc em năm mới luôn xinh đẹp, hạnh phúc và mãi bên anh ❤️</p>
+      <button class="btn" onclick="closeModal()">Đóng</button>
+    </div>
+  </div>
+
+  <!-- Floating Lantern -->
+  <img src="https://cdn-icons-png.flaticon.com/512/1046/1046784.png" class="lantern" style="left:10%">
+  <img src="https://cdn-icons-png.flaticon.com/512/1046/1046784.png" class="lantern" style="left:70%;animation-delay:4s">
+
+<script>
+  // COUNTDOWN TẾT 2026
+  const targetDate = new Date("Feb 17, 2026 00:00:00").getTime();
+  const countdownEl = document.getElementById("countdown");
+
+  setInterval(() => {
+    const now = new Date().getTime();
+    const diff = targetDate - now;
+
+    const d = Math.floor(diff / (1000*60*60*24));
+    const h = Math.floor((diff % (1000*60*60*24))/(1000*60*60));
+    const m = Math.floor((diff % (1000*60*60))/(1000*60));
+    const s = Math.floor((diff % (1000*60))/1000);
+
+    countdownEl.innerHTML = `Tết đến sau: ${d} ngày ${h} giờ ${m} phút ${s} giây`;
+  },1000);
+
+  // TYPING TEXT
+  const text = "Năm 2026, anh chỉ ước một điều... là được nắm tay em đi qua mọi mùa xuân sau này 💖";
+  let i = 0;
+  function typeWriter(){
+    if(i < text.length){
+      document.getElementById("typing").innerHTML += text.charAt(i);
+      i++;
+      setTimeout(typeWriter,40);
+    }
+  }
+  typeWriter();
+
+  // MODAL
+  function openModal(){
+    document.getElementById("modal").style.display="flex";
+  }
+  function closeModal(){
+    document.getElementById("modal").style.display="none";
+  }
+
+  // MUSIC
+  let playing=false;
+  function toggleMusic(){
+    const music=document.getElementById("music");
+    if(!playing){
+      music.play();
+    }else{
+      music.pause();
+    }
+    playing=!playing;
+  }
+</script>
+
+</body>
+<script>
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+window.addEventListener("resize", ()=>{
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+
+class Firework{
+  constructor(x,y,color){
+    this.x = x;
+    this.y = y;
+    this.color = color;
+    this.particles = [];
+    for(let i=0;i<60;i++){
+      this.particles.push({
+        x:this.x,
+        y:this.y,
+        angle:Math.random()*Math.PI*2,
+        speed:Math.random()*4+1,
+        life:100
+      });
+    }
+  }
+  update(){
+    this.particles.forEach(p=>{
+      p.x += Math.cos(p.angle)*p.speed;
+      p.y += Math.sin(p.angle)*p.speed;
+      p.life--;
+    });
+    this.particles = this.particles.filter(p=>p.life>0);
+  }
+  draw(){
+    this.particles.forEach(p=>{
+      ctx.fillStyle = this.color;
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,2,0,Math.PI*2);
+      ctx.fill();
+    });
+  }
+}
+
+let fireworks = [];
+
+setInterval(()=>{
+  const x = Math.random()*canvas.width;
+  const y = Math.random()*canvas.height/2;
+  const color = `hsl(${Math.random()*360},100%,60%)`;
+  fireworks.push(new Firework(x,y,color));
+},1200);
+
+function animateFireworks(){
+  ctx.fillStyle="rgba(0,0,0,0.2)";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+
+  fireworks.forEach((fw,index)=>{
+    fw.update();
+    fw.draw();
+    if(fw.particles.length===0) fireworks.splice(index,1);
+  });
+
+  requestAnimationFrame(animateFireworks);
+}
+animateFireworks();
+</script>
+
+</html>
